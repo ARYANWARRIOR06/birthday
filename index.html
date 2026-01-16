@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Anshika 🎉</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #0a1d37, #1e90ff);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        color: white;
+    }
+
+    .container {
+        text-align: center;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        background: #ffcc00;
+        color: #0a1d37;
+        font-weight: bold;
+        transition: 0.3s;
+        margin: 10px;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+        background: #ffd633;
+    }
+
+    .popup {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0);
+        background: white;
+        color: #0a1d37;
+        padding: 30px;
+        border-radius: 20px;
+        width: 320px;
+        text-align: center;
+        box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        z-index: 10;
+        transition: 0.4s ease;
+    }
+
+    .popup.active {
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    .popup h2 {
+        color: #1e90ff;
+    }
+
+    .popup img {
+        width: 200px;
+        border-radius: 15px;
+        margin-top: 10px;
+    }
+
+    .close {
+        margin-top: 15px;
+        background: #1e90ff;
+        color: white;
+    }
+
+    /* Balloons */
+    .balloon {
+        position: absolute;
+        bottom: -100px;
+        width: 40px;
+        height: 55px;
+        background: red;
+        border-radius: 50%;
+        animation: float 6s infinite ease-in;
+    }
+
+    .balloon::after {
+        content: '';
+        position: absolute;
+        width: 2px;
+        height: 30px;
+        background: white;
+        left: 50%;
+        top: 55px;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(-800px); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🎁 A Small Surprise 🎁</h1>
+    <button onclick="openBirthday()">Click Me Anshikaa 💙</button>
+</div>
+
+<!-- Birthday Popup -->
+<div class="popup" id="birthdayPopup">
+    <h2>🎉 Happy Birthday Anshikaa 🎉</h2>
+    <p>
+        Today is not just your birthday,<br>
+        it’s a reminder that the world became brighter 💙<br><br>
+        May your smile stay constant,<br>
+        your dreams stay wild,<br>
+        and your happiness always unlimited ✨
+    </p>
+
+    <button onclick="openNote()">💌 Open a Sweet Note</button>
+    <button onclick="openBiryani()">🍛 Open Biryani Button</button>
+    <br>
+    <button class="close" onclick="closeAll()">Close</button>
+</div>
+
+<!-- Sweet Note Popup -->
+<div class="popup" id="notePopup">
+    <h2>💙 A Little Note</h2>
+    <p>
+        You have this rare magic —<br>
+        making people smile without trying 🌙<br><br>
+        Stay the same, stay amazing,<br>
+        and never stop being *you* ✨
+    </p>
+    <button class="close" onclick="closeNote()">Close</button>
+</div>
+
+<!-- Biryani Popup -->
+<div class="popup" id="biryaniPopup">
+    <h2>🍛 For the Biryani Lover 😌</h2>
+    <img src="https://i.imgur.com/4ZQZ4Zy.jpg" alt="Biryani">
+    <p>
+        Because birthdays + biryani = perfect combo 🤍
+    </p>
+    <button class="close" onclick="closeBiryani()">Close</button>
+</div>
+
+<script>
+    function openBirthday() {
+        document.getElementById("birthdayPopup").classList.add("active");
+        createBalloons();
+    }
+
+    function openNote() {
+        document.getElementById("notePopup").classList.add("active");
+    }
+
+    function openBiryani() {
+        document.getElementById("biryaniPopup").classList.add("active");
+    }
+
+    function closeAll() {
+        document.getElementById("birthdayPopup").classList.remove("active");
+    }
+
+    function closeNote() {
+        document.getElementById("notePopup").classList.remove("active");
+    }
+
+    function closeBiryani() {
+        document.getElementById("biryaniPopup").classList.remove("active");
+    }
+
+    function createBalloons() {
+        for (let i = 0; i < 15; i++) {
+            let balloon = document.createElement("div");
+            balloon.className = "balloon";
+            balloon.style.left = Math.random() * 100 + "vw";
+            balloon.style.background = `hsl(${Math.random() * 360}, 80%, 60%)`;
+            balloon.style.animationDuration = (4 + Math.random() * 3) + "s";
+            document.body.appendChild(balloon);
+
+            setTimeout(() => {
+                balloon.remove();
+            }, 7000);
+        }
+    }
+</script>
+
+</body>
+</html>
